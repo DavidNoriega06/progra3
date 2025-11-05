@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+</head>
+<body>
+    <form action="/validar" method="post">
+        <label for="">Nombre:</label>
+        <input type="text" name="name" id="name"> <br><br>
+        <label for="">Correo</label>
+        <input type="email" name="email" id="email"> <br><br>
+        <label for="">Contraseña</label>
+        <input type="password" name="pass" id="pass">
+        <input type="submit" value="Registrar">
+    </form>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Contraseña</th>
+            <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% users.forEach(function(user){%>
+        <tr>
+            <td><%= user.id %></td>
+            <td><%= user.nombre %></td>
+            <td><%= user.correo %></td>
+            <td><%= user.password %></td>
+            <td> 
+                <form action="/eliminar/ <%= user.id %>" method = "post">
+                    <button class="btn btn-danger" type="submit">Eliminar</button>
+                </form>
+                <a href="/editar/ <%= user.id %>" method = "post" class="btn btn-warning">Editar</a>
+            </td>
+        </tr>
+        <%})%>
+      </tbody>
+    </table>
+</body>
+</html>
+
+
+
